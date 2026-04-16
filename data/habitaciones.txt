@@ -1,0 +1,5 @@
+1;primero;300;false
+3;primero;300;false
+6;primero;300;false
+4;segundo;400;false
+9;poo;90;false
