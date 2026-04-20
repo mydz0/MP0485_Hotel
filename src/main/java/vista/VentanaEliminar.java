@@ -30,6 +30,15 @@ public class VentanaEliminar extends javax.swing.JFrame {
         this.hotel = hotel;
         initComponents();
         cargarLista();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                setVisible(false);
+                dispose();
+                new VistaPrincipal(hotel).setVisible(true);
+            }
+        });
     }
 
     private void cargarLista() {
@@ -59,7 +68,7 @@ public class VentanaEliminar extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
 
         jTextField1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

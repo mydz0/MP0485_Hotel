@@ -26,6 +26,15 @@ public class VentanaBuscar extends javax.swing.JFrame {
     public VentanaBuscar(Hotel hotel) {
         this.hotel = hotel;
         initComponents();
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                setVisible(false);
+                dispose();
+                new VistaPrincipal(hotel).setVisible(true);
+            }
+        });
     }
 
     /**
@@ -44,7 +53,7 @@ public class VentanaBuscar extends javax.swing.JFrame {
         jTextArea1 = new javax.swing.JTextArea();
         jButton2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
 
         jLabel1.setText("Numero habitación");
 
