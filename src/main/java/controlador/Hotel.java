@@ -41,7 +41,7 @@ public class Hotel {
 
         if (!existe) {
             habitaciones.add(h);
-            guardar();
+       
             JOptionPane.showMessageDialog(null, "La habitación se ha registrado correctamente", "Info", JRootPane.INFORMATION_DIALOG);
         }
     }
@@ -66,7 +66,6 @@ public class Hotel {
         for (Habitacion h : habitaciones) {
             if (h.getNumero() == (numero)) {
                 habitaciones.remove(h);
-                guardar();
                 existe = true;
                 break;
             }
@@ -87,12 +86,10 @@ public class Hotel {
         for (Habitacion h : habitaciones) {
             if (h.getNumero() == numero && h.isDisponible()) {
                 h.setDisponible(false);
-                guardar();
                 existe = true;
                 break;
             } else if (h.getNumero() == numero && !h.isDisponible()) {          
                 h.setDisponible(true);
-                guardar();
                 existe = true;
                 break;
             }

@@ -5,6 +5,7 @@
 package vista;
 
 import controlador.Hotel;
+import javax.swing.JFrame;
 
 /**
  *
@@ -17,12 +18,14 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
     /**
      * Creates new form VistaPrincipal
+     *
      * @param hotel
      */
     public VistaPrincipal(Hotel hotel) {
         this.hotel = hotel;
-        Hotel.cargar();
         initComponents();
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+
     }
 
     /**
@@ -43,6 +46,11 @@ public class VistaPrincipal extends javax.swing.JFrame {
         jButton6 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         jLabel1.setText("GESTIÓN HABITACIONES");
 
@@ -140,9 +148,7 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         // TODO add your handling code here:
-        this.dispose();
-        Hotel.guardar();
-        System.exit(0);
+        dispatchEvent(new java.awt.event.WindowEvent(this, java.awt.event.WindowEvent.WINDOW_CLOSING));
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -173,6 +179,12 @@ public class VistaPrincipal extends javax.swing.JFrame {
         ver.setVisible(true);
     }//GEN-LAST:event_jButton5ActionPerformed
 
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        // TODO add your handling code here:
+        Hotel.guardar();
+        System.exit(0);
+    }//GEN-LAST:event_formWindowClosing
+
     /**
      * @param args the command line arguments
      */
@@ -196,7 +208,9 @@ public class VistaPrincipal extends javax.swing.JFrame {
 
         /* Create and display the form */
         Hotel h = new Hotel();
+        Hotel.cargar();
         VistaPrincipal home = new VistaPrincipal(h);
+//                window.closing
         home.setVisible(true);
     }
 
