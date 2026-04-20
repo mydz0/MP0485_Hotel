@@ -26,6 +26,8 @@ public class VentanaAlta extends javax.swing.JFrame {
     public VentanaAlta(Hotel hotel) {
         this.hotel = hotel;
         initComponents();
+        // Sobreescribir después de initComponents() para que tenga efecto
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
     }
 
     /**
@@ -47,7 +49,7 @@ public class VentanaAlta extends javax.swing.JFrame {
         jTxtFldEstado = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
@@ -161,10 +163,9 @@ public class VentanaAlta extends javax.swing.JFrame {
             Habitacion h = new Habitacion(Integer.parseInt(numero), piso, Integer.parseInt(precio), disponibleB);
             Hotel.registrarHabitacion(h);
 
+        } else {
+            JOptionPane.showMessageDialog(null, "Estado no válido. Use 'disponible' o 'no disponible'", "Error", JRootPane.ERROR_DIALOG);
         }
-
-        JOptionPane.showMessageDialog(null, "Habitación registrada", "Info", JRootPane.INFORMATION_DIALOG);
-
 
     }//GEN-LAST:event_jButton1ActionPerformed
 

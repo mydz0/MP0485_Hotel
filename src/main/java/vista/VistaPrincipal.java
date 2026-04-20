@@ -24,8 +24,8 @@ public class VistaPrincipal extends javax.swing.JFrame {
     public VistaPrincipal(Hotel hotel) {
         this.hotel = hotel;
         initComponents();
+        // Se establece DESPUÉS de initComponents() para que no sea sobreescrito
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-
     }
 
     /**
